@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Portal | CareWell Hospital Management System</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script defer src="runtime-config.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/crypto.js"></script>
+  <script defer src="assets/js/validation.js"></script>
+  <script defer src="assets/js/storage.js"></script>
+  <script defer src="assets/js/auth-service.js"></script>
+  <script defer src="assets/js/ui-helpers.js"></script>
+  <script defer src="assets/js/dashboard-page.js"></script>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span class="top-strip-item">
+        <span class="top-strip-dot" aria-hidden="true"></span>
+        24/7 Emergency Helpline: +1 (800) 555-0199
+      </span>
+      <span class="top-strip-item">CareWell Hospital Digital Health &amp; Patient Portal</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">CareWell Hospital</span>
+          <span class="brand-subtitle">Hospital Management System</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primaryNav">
+        Menu
+      </button>
+
+      <nav id="primaryNav" class="nav-menu" data-nav-menu aria-label="Primary Navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="login.html">Patient Login</a>
+        <a class="nav-link is-active" href="dashboard.html" aria-current="page">Patient Portal</a>
+        <a class="nav-cta" href="register.html">Patient Registration</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section id="portalAuthGuard" class="form-card" hidden>
+        <div class="card-header">
+          <h1>Sign In Required</h1>
+          <p>Please sign in to access your CareWell Patient Portal dashboard.</p>
+        </div>
+        <div class="summary-actions">
+          <a href="login.html" class="btn-primary">Go to Patient Login</a>
+          <a href="register.html" class="btn-secondary">Create Patient Account</a>
+        </div>
+      </section>
+
+      <section id="portalContent" class="form-card" hidden>
+        <div class="portal-header-bar">
+          <div>
+            <span class="info-pill">Authenticated Patient Session</span>
+            <h1 style="margin: 12px 0 4px;">Welcome, <span id="portalGreetingName">Patient</span></h1>
+            <p style="margin: 0; color: var(--text-secondary);">
+              Manage your CareWell patient profile and hospital portal identity.
+            </p>
+          </div>
+          <button type="button" id="logoutBtn" class="btn-secondary">Sign Out</button>
+        </div>
+
+        <div class="portal-grid">
+          <div class="portal-metric">
+            <span>Patient ID</span>
+            <strong id="portalPatientId" class="mono">&mdash;</strong>
+          </div>
+          <div class="portal-metric">
+            <span>Database User_ID</span>
+            <strong id="portalUserId" class="mono">&mdash;</strong>
+          </div>
+          <div class="portal-metric">
+            <span>Account Role</span>
+            <strong id="portalRole">PATIENT</strong>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span>Email Address</span>
+            <strong id="portalEmail">&mdash;</strong>
+          </div>
+          <div class="summary-item">
+            <span>Mobile Number</span>
+            <strong id="portalPhone">&mdash;</strong>
+          </div>
+          <div class="summary-item">
+            <span>Date of Birth</span>
+            <strong id="portalDob">&mdash;</strong>
+          </div>
+          <div class="summary-item">
+            <span>Gender</span>
+            <strong id="portalGender">&mdash;</strong>
+          </div>
+          <div class="summary-item">
+            <span>Residential Address</span>
+            <strong id="portalAddress">&mdash;</strong>
+          </div>
+          <div class="summary-item">
+            <span>Registered At (Created_At)</span>
+            <strong id="portalCreatedAt">&mdash;</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 CareWell Hospital Management System. All rights reserved.</span>
+      <span>Patient Support: portal-help@carewellhospital.org</span>
+    </div>
+  </footer>
+</body>
+</html>

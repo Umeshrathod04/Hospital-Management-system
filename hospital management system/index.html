@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareWell HMS | Hospital Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="runtime-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Hospital Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>CareWell HMS</strong>
+            <small>DBMS Mini-Project</small>
+          </span>
+        </a>
+        <button id="sidebarCloseBtn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="HMS Modules">
+        <span class="nav-group-label">Main Menu</span>
+
+        <button type="button" class="nav-item is-active" data-nav="dashboard">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="patients">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Patient Management</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="doctors">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+            <circle cx="20" cy="10" r="2" />
+          </svg>
+          <span>Doctor Management</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="departments">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18" />
+            <path d="M5 21V7l7-4 7 4v14" />
+            <path d="M9 21v-6h6v6" />
+          </svg>
+          <span>Department Management</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="appointments">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Appointment Management</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="billing">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16l4-2 4 2 4-2 4 2V8z" />
+            <line x1="8" y1="9" x2="16" y2="9" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+          </svg>
+          <span>Billing Management</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="payments">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" />
+            <line x1="1" y1="10" x2="23" y2="10" />
+          </svg>
+          <span>Payment Management</span>
+        </button>
+
+        <span class="nav-group-label nav-group-spaced">Patient Portal</span>
+        <a class="nav-item nav-external" href="login.html">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <polyline points="10 17 15 12 10 7" />
+            <line x1="15" y1="12" x2="3" y2="12" />
+          </svg>
+          <span>Patient Login</span>
+        </a>
+        <a class="nav-item nav-external" href="register.html">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="8.5" cy="7" r="4" />
+            <line x1="20" y1="8" x2="20" y2="14" />
+            <line x1="23" y1="11" x2="17" y2="11" />
+          </svg>
+          <span>Patient Registration</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="dbStatusLabel">JS Demo Store (Flask/MySQL Ready)</span>
+        </div>
+        <button type="button" id="resetDemoBtn" class="btn-outline-sm">
+          Reset Sample Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarOpenBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Hospital overview, live counts, and recent patient records</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="todayDateChip" class="date-chip"></span>
+          <button type="button" id="quickAddPatientBtn" class="btn-primary btn-sm">
+            + Add Patient
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- 1. DASHBOARD SECTION -->
+        <section id="section-dashboard" class="page-section is-active" aria-labelledby="pageTitle">
+          <div class="stats-grid">
+            <article class="stat-card" data-nav="patients" role="button" tabindex="0">
+              <div class="stat-icon stat-icon-blue">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Patients</span>
+                <strong id="statTotalPatients" class="stat-value">0</strong>
+                <small class="stat-hint">Registered patient profiles</small>
+              </div>
+            </article>
+
+            <article class="stat-card" data-nav="doctors" role="button" tabindex="0">
+              <div class="stat-icon stat-icon-sky">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                  <circle cx="20" cy="10" r="2" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Doctors</span>
+                <strong id="statTotalDoctors" class="stat-value">0</strong>
+                <small id="statDepartmentsHint" class="stat-hint">Across active departments</small>
+              </div>
+            </article>
+
+            <article class="stat-card" data-nav="appointments" role="button" tabindex="0">
+              <div class="stat-icon stat-icon-indigo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Appointments</span>
+                <strong id="statTotalAppointments" class="stat-value">0</strong>
+                <small id="statScheduledHint" class="stat-hint">Scheduled &amp; completed visits</small>
+              </div>
+            </article>
+
+            <article class="stat-card" data-nav="billing" role="button" tabindex="0">
+              <div class="stat-icon stat-icon-teal">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16l4-2 4 2 4-2 4 2V8z" />
+                  <line x1="8" y1="9" x2="16" y2="9" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                </svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Bills</span>
+                <strong id="statTotalBills" class="stat-value">0</strong>
+                <small id="statRevenueHint" class="stat-hint">$0.00 billed</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent Patient Records</h2>
+                <p>Latest registered patients synced from Patient Registration &amp; Management</p>
+              </div>
+              <div class="toolbar-actions">
+                <a href="register.html" class="btn-secondary btn-sm">Open Registration Form</a>
+                <button type="button" class="btn-secondary btn-sm" data-nav="patients">
+                  Manage All Patients
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table data-table-patients">
+                <thead>
+                  <tr>
+                    <th>Patient ID</th>
+                    <th>Full Name</th>
+                    <th>Date of Birth</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Registration Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentPatientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Upcoming &amp; Recent Appointments</h2>
+                  <p>Live schedule snapshot</p>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" data-nav="appointments">View All</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Appointment ID</th>
+                      <th>Patient</th>
+                      <th>Doctor</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardAppointmentsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Billing &amp; Payment Summary</h2>
+                  <p>Recent financial status</p>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" data-nav="billing">View Bills</button>
+              </div>
+              <div class="summary-metrics">
+                <div class="summary-metric-row">
+                  <span>Total Billed Amount</span>
+                  <strong id="summaryBilledTotal">$0.00</strong>
+                </div>
+                <div class="summary-metric-row">
+                  <span>Total Payments Collected</span>
+                  <strong id="summaryCollectedTotal" class="text-success">$0.00</strong>
+                </div>
+                <div class="summary-metric-row">
+                  <span>Pending / Partial Bills</span>
+                  <strong id="summaryPendingCount" class="text-warning">0</strong>
+                </div>
+                <div class="summary-metric-row">
+                  <span>Active Departments</span>
+                  <strong id="summaryDeptCount">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PATIENT MANAGEMENT SECTION -->
+        <section id="section-patients" class="page-section" hidden>
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input id="patientSearch" type="search" placeholder="Search by Patient ID, Name, Email, or Phone..." aria-label="Search patients" />
+                </div>
+                <select id="patientGenderFilter" class="filter-select" aria-label="Filter patients by gender">
+                  <option value="">All Genders</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="toolbar-actions">
+                <a href="register.html" class="btn-secondary">Register Patient</a>
+                <button type="button" class="btn-primary" data-add-entity="patient">
+                  + Add Patient
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table data-table-patients">
+                <thead>
+                  <tr>
+                    <th>Patient ID</th>
+                    <th>Full Name</th>
+                    <th>Date of Birth</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Registration Date</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="patientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DOCTOR MANAGEMENT SECTION -->
+        <section id="section-doctors" class="page-section" hidden>
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input id="doctorSearch" type="search" placeholder="Search by ID, doctor name, specialization, or department..." aria-label="Search doctors" />
+                </div>
+                <select id="doctorDeptFilter" class="filter-select" aria-label="Filter doctors by department">
+                  <option value="">All Departments</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary" data-add-entity="doctor">
+                + Add Doctor
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Doctor ID</th>
+                    <th>Doctor Name</th>
+                    <th>Specialization</th>
+                    <th>Department</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DEPARTMENT MANAGEMENT SECTION -->
+        <section id="section-departments" class="page-section" hidden>
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input id="departmentSearch" type="search" placeholder="Search by department ID, name, or description..." aria-label="Search departments" />
+                </div>
+              </div>
+              <button type="button" class="btn-primary" data-add-entity="department">
+                + Add Department
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Department ID</th>
+                    <th>Department Name</th>
+                    <th>Description</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="departmentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. APPOINTMENT MANAGEMENT SECTION -->
+        <section id="section-appointments" class="page-section" hidden>
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input id="appointmentSearch" type="search" placeholder="Search by appointment ID, patient, doctor, or date..." aria-label="Search appointments" />
+                </div>
+                <select id="appointmentStatusFilter" class="filter-select" aria-label="Filter appointments by status">
+                  <option value="">All Statuses</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary" data-add-entity="appointment">
+                + Book Appointment
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Appointment ID</th>
+                    <th>Patient ID</th>
+                    <th>Doctor ID</th>
+                    <th>Appointment Date</th>
+                    <th>Status</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. BILLING MANAGEMENT SECTION -->
+        <section id="section-billing" class="page-section" hidden>
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input id="billingSearch" type="search" placeholder="Search by bill ID, patient, or date..." aria-label="Search bills" />
+                </div>
+                <select id="billingStatusFilter" class="filter-select" aria-label="Filter bills by payment status">
+                  <option value="">All Payment Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Partial">Partial</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary" data-add-entity="bill">
+                + Generate Bill
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bill ID</th>
+                    <th>Patient ID</th>
+                    <th>Amount</th>
+                    <th>Bill Date</th>
+                    <th>Payment Status</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="billingTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. PAYMENT MANAGEMENT SECTION -->
+        <section id="section-payments" class="page-section" hidden>
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input id="paymentSearch" type="search" placeholder="Search by payment ID, bill ID, or date..." aria-label="Search payments" />
+                </div>
+                <select id="paymentBillFilter" class="filter-select" aria-label="Filter payments by bill">
+                  <option value="">All Bills</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary" data-add-entity="payment">
+                + Record Payment
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Payment ID</th>
+                    <th>Bill ID</th>
+                    <th>Payment Amount</th>
+                    <th>Payment Date</th>
+                    <th class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Record Modal -->
+  <div id="formModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="formModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="formModalTitle">Add Record</h2>
+        <button type="button" class="icon-btn" data-close-modal="formModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalErrorAlert" class="modal-alert" hidden></div>
+
+      <form id="entityForm" novalidate>
+        <div id="entityFormFields" class="modal-form-grid"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="formModal">Cancel</button>
+          <button type="submit" id="entitySubmitBtn" class="btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle">Confirm Delete</h2>
+        <button type="button" class="icon-btn" data-close-modal="deleteModal" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="deleteModalMessage" class="delete-message">
+        Are you sure you want to delete this record?
+      </p>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="deleteModal">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn-danger">Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</body>
+</html>
